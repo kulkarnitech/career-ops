@@ -1,9 +1,9 @@
 ---
 name: career-ops
-description: "Open-source AI job search agent -- evaluate offers, generate CVs, scan portals, track applications. Use when the user pastes a job URL or JD, asks to scan portals, generate a CV/PDF, track applications, prepare for interviews, draft outreach/emails, or run any career-ops mode."
+description: "Open-source AI job search agent -- evaluate offers, generate CVs, scan portals, track applications. Use when the user pastes a job URL or JD, asks to scan portals, generate a CV/PDF, track applications, prepare for interviews, draft outreach/emails, build the local application dashboard, or run any career-ops mode."
 arguments: mode
 user-invocable: true
-argument-hint: "[scan | discover | deep | pdf | ats | text | latex | latex-tex | cover | email | proposal | add | expand | eu-swe | oferta | ofertas | apply | capture | triage | batch | tracker | agent-inbox | pipeline | contacto | gambit | training | project | ideas | interview-prep | interview | master-profile | intake | retro | interview/plan | interview/practice | interview/debrief | interview-redflag | patterns | calibrate | offer-prep | titles | upskill | followup | reply-watch | outcome | update | help]"
+argument-hint: "[scan | discover | deep | pdf | ats | text | latex | latex-tex | cover | email | proposal | add | expand | eu-swe | oferta | ofertas | apply | capture | triage | batch | tracker | dashboard | agent-inbox | pipeline | contacto | gambit | training | project | ideas | interview-prep | interview | master-profile | intake | retro | interview/plan | interview/practice | interview/debrief | interview-redflag | patterns | calibrate | offer-prep | titles | upskill | followup | reply-watch | outcome | update | help]"
 license: MIT
 ---
 
@@ -47,11 +47,14 @@ Run the career-ops scan mode and summarize new matches.
 Run the career-ops pipeline mode for data/pipeline.md.
 Run the career-ops pdf mode for the latest evaluated role.
 Run the career-ops tracker mode and summarize the current statuses.
+Rebuild my Career Ops dashboard.
 ```
 
 ## Mode Routing
 
 Determine the mode from `$mode`:
+
+A request to build, open, or refresh the local application dashboard selects `dashboard`.
 
 If `$mode` is `help`, `menu`, or `all`, or the user asks for "all commands" or "more workflows", show the full command catalog below and stop. These are discovery requests, not workflow modes: do not load a mode file or run a command.
 
@@ -86,6 +89,7 @@ If `$mode` is `help`, `menu`, or `all`, or the user asks for "all commands" or "
 | `project` | `project` |
 | `ideas` | `ideas` |
 | `tracker` | `tracker` |
+| `dashboard` | `dashboard` |
 | `agent-inbox` | `agent-inbox` |
 | `inbox` | `agent-inbox` |
 | `pipeline` | `pipeline` |
@@ -176,7 +180,7 @@ Show this menu by default:
 **What would you like to do?**
 - 🟠 **Evaluate a role** — paste a JD or URL, or run `/career-ops {JD}`.
 - 🟢 **Find new roles** — `/career-ops scan`.
-- ⚪ **Work your pipeline** — `/career-ops pipeline` · `/career-ops tracker` · `/career-ops followup`.
+- ⚪ **Work your pipeline** — `/career-ops pipeline` · `/career-ops tracker` · `/career-ops dashboard` · `/career-ops followup`.
 - ⚫ **Prepare for an interview** — `/career-ops interview-prep`.
 
 🟢 Human in control: drafts only; nothing is submitted or sent automatically.
@@ -222,6 +226,7 @@ Available commands:
   /career-ops project   → Evaluate portfolio project idea
   /career-ops ideas     → Project & certification ideas (free/paid) for a JD's skill gaps
   /career-ops tracker   → Application status overview
+  /career-ops dashboard → Build the standalone HTML application dashboard
   /career-ops agent-inbox → Queue/drain requests for the next session (data/agent-inbox.md)
   /career-ops apply     → Live application assistant (Playwright from this checkout, does not submit)
   /career-ops scan      → Scan portals and discover new offers
@@ -267,7 +272,7 @@ Run `gambit` here, in the interactive session, never in a worker, even though it
 
 Read `modes/_profile.md` (if exists) + `modes/_custom.md` (if exists) + `modes/{mode}.md`
 
-Applies to: `tracker`, `agent-inbox`, `deep`, `interview-prep`, `interview`, `master-profile`, `regional/eu-swe`, `interview/plan`, `interview/practice`, `interview/debrief`, `latex`, `latex-tex`, `training`, `project`, `ideas`, `patterns`, `titles`, `upskill`, `followup`, `reply-watch`, `outcome`, `cover`, `email`, `proposal`, `add`, `offer-prep`, `discover`, `intake`, `ats`, `calibrate`, `retro`, `expand`, `interview-redflag`, `update`
+Applies to: `tracker`, `dashboard`, `agent-inbox`, `deep`, `interview-prep`, `interview`, `master-profile`, `regional/eu-swe`, `interview/plan`, `interview/practice`, `interview/debrief`, `latex`, `latex-tex`, `training`, `project`, `ideas`, `patterns`, `titles`, `upskill`, `followup`, `reply-watch`, `outcome`, `cover`, `email`, `proposal`, `add`, `offer-prep`, `discover`, `intake`, `ats`, `calibrate`, `retro`, `expand`, `interview-redflag`, `update`
 
 ### Modes that load only their mode file
 

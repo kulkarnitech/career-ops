@@ -91,7 +91,8 @@ All scripts live in the project root as `.mjs` modules. Most are exposed via
 | `npm run star` | `match-star.mjs` | Match a behavioural question to your best STAR story (zero-LLM) |
 | `npm run archive` | `archive-posting.mjs` | Save a live job posting as PDF before it disappears |
 | `npm run prepare:application` | `prepare-application.mjs` | Print an ATS prefill summary (read-only, never POSTs) |
-| `npm run build:dashboard` | `build-dashboard.mjs` | Build the Go TUI dashboard binary cross-platform |
+| `npm run build:dashboard` | `build-dashboard.mjs` | Generate the standalone HTML application dashboard |
+| `npm run serve:dashboard` | `build-dashboard.mjs --open` | Generate and open the HTML dashboard |
 | `npm run manifesto` | `manifesto.mjs` | Print the manifesto couplet and open the signing page in a browser |
 | `node community-asks.mjs next` | `community-asks.mjs` | The one-time community asks (star, then manifesto): prints at most one line, never in CI or headless runs; `off` turns them off |
 | `node upgrade-tests.mjs --pr-gate` | `upgrade-tests.mjs` | Upgrade an install seeded from the newest old release to this commit and prove user data survived (CI gate; `--canary` proves the gate can fail) |
@@ -2014,15 +2015,29 @@ npm run prepare:application -- --url https://boards.greenhouse.io/acme/jobs/123
 
 ## build:dashboard
 
-Cross-platform build wrapper for the Go TUI dashboard: picks the
-platform-correct output name (`career-dashboard.exe` on Windows, else
-`career-dashboard`), since a bare `go build -o` writes an extension-less
-binary on Windows. Requires Go 1.26+.
+Build a standalone HTML file from the active tracker, pipeline, and saved status evidence. The default destination is `{DATA_ROOT}/output/Application_Dashboard.html`. The build does not need Go or a local web server.
 
 ```bash
 npm run build:dashboard
-npm run serve:dashboard    # or run the TUI directly without building
+npm run serve:dashboard    # also open the generated file in your browser
 ```
+
+Optional settings live in the private `{DATA_ROOT}/data/dashboard.json` file. Logo paths are relative to the data root and accept local PNG or SVG files. The `output` setting accepts a path relative to the data root or an absolute local path. Leave out any optional field you do not need.
+
+```json
+{
+  "name": "Alex Example",
+  "output": "output/Application_Dashboard.html",
+  "employers": {
+    "Example Co": {
+      "portal": "https://example.com/candidate",
+      "logo": "data/employer-logos/example.svg"
+    }
+  }
+}
+```
+
+See [the dashboard mode](../modes/dashboard.md) for per-application evidence. The legacy terminal viewer uses `npm run build:dashboard:tui` and `npm run serve:dashboard:tui`.
 
 ---
 

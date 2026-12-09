@@ -71,7 +71,11 @@ Scripts maintain data consistency:
 | `fix-report-links.mjs` | Rewrites Report cells that link to a missing file to `—` (previewable, backed up) |
 | `cv-sync-check.mjs` | Validates setup consistency |
 
-## Dashboard TUI
+## Application dashboard
+
+`build-dashboard.mjs` renders the tracker, pipeline, and saved evidence into a standalone HTML file using `dashboard/application-dashboard.html`. It reads the active data root and writes the generated HTML to the user layer.
+
+## Legacy terminal dashboard
 
 The `dashboard/` directory contains a standalone Go TUI application that visualizes the pipeline:
 

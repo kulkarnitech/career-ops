@@ -4,7 +4,7 @@
 
 - An AI coding CLI — [Claude Code](https://claude.ai/code), Codex, Qwen Code, OpenCode, Pi, Oh My Pi, GitHub Copilot CLI, Antigravity CLI, Grok Build CLI, or Hermes Agent (see [Supported CLIs](SUPPORTED_CLIS.md))
 - [Node.js](https://nodejs.org) 22.13+ and `git` (`npx` ships with Node — the installer refuses to run without them). 22.13 is the first release where `node:sqlite`, used by the tracker index (see [tracker](SCRIPTS.md#tracker)), needs no flag
-- (Optional) Go 1.26+ (for the dashboard TUI)
+- (Optional) Go 1.26+ (for the legacy terminal dashboard)
 
 ## Quick Start
 
@@ -167,6 +167,6 @@ node verify-pipeline.mjs     # Check pipeline integrity
 ## Build Dashboard (Optional)
 
 ```bash
-npm run serve:dashboard     # Opens TUI pipeline viewer
-npm run build:dashboard     # Optional: build the standalone binary
+npm run serve:dashboard     # Build and open the local HTML application dashboard
+npm run build:dashboard     # Build the HTML file only
 ```

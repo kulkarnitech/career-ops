@@ -172,6 +172,7 @@ language:
 | Wants a tailored CV as markdown, not a PDF | `text` |
 | Wants a cover letter | `cover` |
 | Wants to add a role to the tracker by hand, with no evaluation | `tracker`: a tracker-addition TSV with the `N/A` score sentinel |
+| Builds, opens or refreshes the local application dashboard | `dashboard` |
 | Wants to discover CV competencies they forgot to write down | `expand` |
 | Evaluates a course/cert | `training` |
 | Evaluates portfolio project | `project` |

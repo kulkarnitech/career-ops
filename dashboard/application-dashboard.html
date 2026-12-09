@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Application dashboard</title>
+<style>
+:root{font-family:Segoe UI,Arial,sans-serif;color:#20344a;background:#f2f5f9;font-size:15px}*{box-sizing:border-box}body{margin:0}main{max-width:1550px;margin:auto;padding:36px 30px 50px}header{background:#122d47;color:white;border-radius:20px;padding:32px 36px;position:relative}header p{color:#b9cfdf;margin:9px 0 0}h1{font-size:32px;letter-spacing:-1px;margin:5px 0 0}.eyebrow{font-size:12px;letter-spacing:2px;font-weight:700;color:#a8d8e6}.topline{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}.actions{display:flex;gap:8px;flex-wrap:wrap}button,select,input{font:inherit}button,.portal{border:1px solid #d5e0e9;border-radius:8px;padding:10px 14px;background:white;color:#23435d;cursor:pointer;text-decoration:none;display:inline-block}button:hover,.portal:hover{background:#edf5fa}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #26a5cf;outline-offset:3px}.stats{display:grid;grid-template-columns:repeat(5,1fr);gap:16px;margin:22px 0}.stat{background:white;border:1px solid #e0e7ef;border-radius:13px;padding:20px 23px}.stat strong{font-size:32px;display:block;line-height:1.1;margin-bottom:8px}.stat span{font-size:13px;color:#5f7083}.stat.review strong{color:#976719}.stat.active strong{color:#1d668c}.stat.closed strong{color:#a74452}.tools{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:24px 0 18px}.tools input{flex:1;min-width:220px}.tools input,.tools select{background:white;border:1px solid #ced9e4;border-radius:9px;padding:12px}.portalbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}.portal{font-size:13px}.hint{font-size:13px;color:#617387;margin:12px 0 24px}section{margin:26px 0}.sectionhead{display:flex;align-items:center;gap:12px;margin-bottom:12px}h2{font-size:19px;margin:0}.count{font-size:12px;font-weight:700;background:#e3eaf2;padding:4px 9px;border-radius:20px}.dot{width:9px;height:9px;border-radius:50%;background:#b4862d}.active .dot{background:#2a799d}.closed .dot{background:#b45b68}.tablewrap{overflow-x:auto;border:1px solid #dde5ef;border-radius:12px;background:white}table{border-collapse:collapse;width:100%;min-width:1020px}th{text-align:left;font-size:11px;letter-spacing:.7px;color:#6c7d90;background:#f7f9fc;padding:14px 17px;white-space:nowrap}td{padding:17px;font-size:13px;vertical-align:middle;border-top:1px solid #edf0f5}td.company{width:135px;font-weight:650}td.role{min-width:310px;width:36%}td.role a{font-size:14px;font-weight:600;color:#184d75;text-decoration:none;line-height:1.5}td.role a:hover{text-decoration:underline}.jobid{display:block;font-size:11px;color:#708195;margin-top:4px}td.date,td.location{white-space:nowrap}.employer-start td{border-top:2px solid #d9e2ed}.badge{font-size:11px;font-weight:650;display:inline-block;border-radius:6px;padding:6px 9px;background:#fff4d9;color:#8c6216;line-height:1.4}.active .badge{background:#e9f3fa;color:#236385}.closed .badge{background:#fbecee;color:#a64251}.checked{font-size:11px;color:#708195;white-space:nowrap}tbody tr:hover{background:#f8fbfe}.empty{padding:30px;text-align:center;color:#718398}.footer{font-size:12px;line-height:1.8;color:#627387;border-top:1px solid #d9e2eb;padding-top:22px;margin-top:28px}.footer p{margin:6px 0}[hidden]{display:none!important}@media(max-width:700px){main{padding:15px 12px}header{padding:24px}.topline{display:block}.actions{margin-top:20px}h1{font-size:27px}.stats{grid-template-columns:repeat(2,1fr);gap:10px}.stat{padding:16px}.tools select{flex:1}header p{font-size:13px}}@media print{body{background:white}main{padding:0}.actions,.tools,.portalbar,.hint{display:none}header{background:white;color:#122d47;border-bottom:2px solid #122d47;border-radius:0;padding:15px 0}header p{color:#52677b}.stats{margin:14px 0}.stat{padding:10px}.stat strong{font-size:24px}td{padding:10px;font-size:10px}td.role a{font-size:11px}table{min-width:0}.tablewrap{overflow:visible}section{break-inside:auto}tr{break-inside:avoid}.footer{font-size:10px}a{color:inherit}}
+
+/* Employer marks retain their original proportions and colours. */
+.bank-logo{display:block;width:112px;height:34px;object-fit:contain;object-position:left center}.bank-logo.ey{width:42px;height:43px}.bank-logo.commonwealth{width:38px;height:38px}.bank-logo.citi{width:59px;height:39px}.portal{min-width:145px;min-height:55px;display:inline-flex;align-items:center;justify-content:center}.portal .bank-logo{object-position:center}.stat.all{background:#111;color:white;border-color:#111}.stat.all span{color:#e4e4e4}.stat.review{background:#def2d9;border-color:#c2dfb9}.stat.review strong,.stat.review span{color:#24572b}.stat.active{background:#123b69;border-color:#123b69}.stat.active strong,.stat.active span{color:white}.stat.closed{background:#fff0f0;border-color:#efc5c5}.stat.closed strong,.stat.closed span{color:#b0202b}.review .sectionhead{background:#def2d9;color:#24572b;padding:12px 15px;border-radius:9px}.review .count{background:#c8e5bf}.review .dot{background:#3e7a43}.review .badge{background:#def2d9;color:#24572b}.active .sectionhead{background:#123b69;color:white;padding:12px 15px;border-radius:9px}.active .count{background:#345c89}.active .dot{background:#bdd6f0}.active .badge{background:#123b69;color:white}.closed .sectionhead{background:#fde5e7;color:#ae1c2b;padding:12px 15px;border-radius:9px}.closed .count{background:#f6cdd2}.closed .dot{background:#c32e3f}.closed .badge{background:#c32e3f;color:white}@media print{.stat{print-color-adjust:exact}.badge,.sectionhead{print-color-adjust:exact}.bank-logo{max-width:95px}}
+#sections>details{margin:26px 0}summary.sectionhead{cursor:pointer;list-style:none;min-height:46px;padding:12px 15px;border-radius:9px;background:#e8edf3}summary.sectionhead::-webkit-details-marker{display:none}summary.sectionhead::after{content:"▸";margin-left:auto;font-size:20px}details[open]>summary.sectionhead::after{content:"▾"}summary.sectionhead:focus-visible{outline:3px solid #26a5cf;outline-offset:3px}@media print{summary.sectionhead::after{display:none}}.stat.ignored{background:#e5e7eb;border-color:#c8cdd4}.stat.ignored strong,.stat.ignored span{color:#4b5563}.optional .badge,.pending .badge{background:#edf0f3;color:#42556a}.optional .dot,.pending .dot{background:#78899b}</style>
+<style>
+.ignored .badge { background: #e5e7eb; color: #4b5563 }
+.active .submitted { background: #111; color: white }
+.checked small { display: block; white-space: normal; margin-top: 4px }
+.role > span:first-child { font-size: 14px; font-weight: 600 }
+@media print {
+  table { width: 100%; table-layout: fixed }
+  td, th { padding: 6px; overflow-wrap: anywhere }
+  td.company, td.role { width: auto; min-width: 0 }
+  td.date, td.location, .checked { white-space: normal }
+  .bank-logo { max-width: 100% }
+}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="topline"><div>
+      <div class="eyebrow" id="candidate" hidden></div>
+      <h1>Application dashboard</h1><p id="asof"></p>
+    </div><div class="actions"><button id="print">Print / Save PDF</button></div></div>
+    <nav class="portalbar" aria-label="Employer candidate portals" id="portals"></nav>
+  </header>
+  <div class="stats" aria-label="Application totals" id="stats"></div>
+  <div class="tools">
+    <input id="search" type="search" aria-label="Search applications" placeholder="Search role, employer, location or job ID…">
+    <select id="employer" aria-label="Filter employer"><option value="">All employers</option></select>
+    <button id="clear">Clear filters</button>
+  </div>
+  <p class="hint" id="portal-hint" hidden>Job titles with a candidate portal link open the employer’s sign-in page.</p>
+  <div id="sections"></div>
+  <p class="empty" id="empty" hidden>No applications match these filters.</p>
+</main>
+<script>
+const records = /*__RECORDS__*/[];
+const logos = /*__LOGOS__*/{};
+const candidate = /*__NAME__*/"";
+const labels = {
+  review: 'Under review',
+  active: 'Other active applications',
+  pending: 'Saved applications — not submitted',
+  optional: 'Optional / Potential — review before applying',
+  ignored: 'Ignored',
+  closed: 'Not selected / closed / inactive',
+};
+const expanded = { review: true, active: false, pending: true, optional: true, ignored: false, closed: false };
+const $ = selector => document.querySelector(selector);
+
+function el(tag, text, className) {
+  const node = document.createElement(tag);
+  if (text !== undefined) node.textContent = text;
+  if (className) node.className = className;
+  return node;
+}
+
+function logo(company) {
+  if (!Object.hasOwn(logos, company)) return el('span', company || '—');
+  const img = el('img', undefined, 'bank-logo');
+  img.src = logos[company];
+  img.alt = company;
+  return img;
+}
+
+function date(value) {
+  if (!value) return '—';
+  return new Date(value + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+}
+
+function link(label, url, className) {
+  const a = el('a', label, className);
+  a.href = url;
+  a.target = '_blank';
+  a.rel = 'noopener noreferrer';
+  return a;
+}
+
+if (candidate) {
+  $('#candidate').textContent = candidate;
+  $('#candidate').hidden = false;
+  document.title = candidate + ' | Applications';
+}
+const lastChecked = records.map(row => row.checked).filter(Boolean).sort().at(-1);
+$('#asof').textContent = 'Latest status record · ' + date(lastChecked);
+for (const [group, label] of [
+  ['all', 'Applications submitted'], ['review', 'Under review'], ['active', 'Other active'],
+  ['closed', 'Not selected / closed'], ['ignored', 'Ignored'],
+]) {
+  const count = records.filter(row => group === 'all' ? row.submitted : row.group === group
+    && (group === 'ignored' || row.submitted)).length;
+  const card = el('div', undefined, 'stat ' + group);
+  card.append(el('strong', count), el('span', label));
+  $('#stats').append(card);
+}
+for (const company of new Set(records.map(row => row.employer).filter(Boolean))) {
+  const option = el('option', company);
+  option.value = company;
+  $('#employer').append(option);
+  const url = records.find(row => row.employer === company && row.portal)?.portal;
+  if (!url) continue;
+  const shortcut = link('', url, 'portal');
+  shortcut.setAttribute('aria-label', company + ' candidate login (opens in new tab)');
+  shortcut.append(logo(company));
+  $('#portals').append(shortcut);
+  $('#portal-hint').hidden = false;
+}
+
+function render(printing = false) {
+  const query = $('#search').value.trim().toLowerCase();
+  const company = $('#employer').value;
+  const shown = printing ? records : records.filter(row =>
+    (!company || row.employer === company) &&
+    [row.role, row.employer, row.location, row.jobId, row.status, row.state].join(' ').toLowerCase().includes(query));
+  $('#sections').replaceChildren();
+  $('#empty').hidden = shown.length > 0;
+  for (const [group, label] of Object.entries(labels)) {
+    const rows = shown.filter(row => row.group === group);
+    if (!rows.length) continue;
+    const section = el('details', undefined, group);
+    const head = el('summary', undefined, 'sectionhead');
+    section.open = printing || expanded[group];
+    section.dataset.group = group;
+    head.append(el('span', undefined, 'dot'), el('h2', label), el('span', rows.length, 'count'));
+    section.append(head);
+    const wrap = el('div', undefined, 'tablewrap');
+    const table = el('table');
+    const thead = el('thead');
+    const headings = el('tr');
+    for (const title of ['Employer', 'Role / Job ID', 'Location', 'Applied on', 'Portal status', 'Last checked']) {
+      const cell = el('th', title.toUpperCase());
+      cell.scope = 'col';
+      headings.append(cell);
+    }
+    thead.append(headings);
+    const tbody = el('tbody');
+    let previous = '';
+    for (const row of rows) {
+      const tr = el('tr');
+      if (previous && previous !== row.employer) tr.className = 'employer-start';
+      previous = row.employer;
+      const employer = el('td', undefined, 'company');
+      employer.append(logo(row.employer));
+      const role = el('td', undefined, 'role');
+      role.append(row.portal ? link(row.role, row.portal) : el('span', row.role));
+      if (row.jobId) role.append(el('span', row.jobId, 'jobid'));
+      const status = el('td');
+      const submitted = /^(?:Application Received|Application Submitted)$/i.test(row.status)
+        || (!row.status && /^Applied$/i.test(row.state));
+      status.append(el('span', row.status || (row.state ? 'Tracker: ' + row.state : '—'),
+        submitted ? 'badge submitted' : 'badge'));
+      if (row.preference) status.append(el('span', row.preference, 'jobid'));
+      const checked = el('td', date(row.checked), 'checked');
+      if (row.source) checked.append(el('small', row.source));
+      tr.append(employer, role, el('td', row.location || '—', 'location'), el('td', date(row.date), 'date'), status, checked);
+      tbody.append(tr);
+    }
+    table.append(thead, tbody);
+    wrap.append(table);
+    section.append(wrap);
+    $('#sections').append(section);
+  }
+}
+
+function rememberExpansion() {
+  for (const section of $('#sections').children) expanded[section.dataset.group] = section.open;
+}
+function filter() {
+  rememberExpansion();
+  render();
+}
+let printing = false;
+window.addEventListener('beforeprint', () => {
+  if (printing) return;
+  rememberExpansion();
+  printing = true;
+  render(true);
+});
+window.addEventListener('afterprint', () => {
+  printing = false;
+  render();
+});
+$('#search').addEventListener('input', filter);
+$('#employer').addEventListener('change', filter);
+$('#clear').addEventListener('click', () => {
+  $('#search').value = '';
+  $('#employer').value = '';
+  filter();
+});
+$('#print').addEventListener('click', () => window.print());
+render();
+</script>
+</body>
+</html>

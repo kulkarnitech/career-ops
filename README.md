@@ -193,13 +193,13 @@ It reformulates your CV; it must never fabricate it. A check in code stops a PDF
 | **Portal Scanner**       | 180+ companies pre-configured (Anthropic, OpenAI, ElevenLabs, Retool, n8n...) + custom web-search queries across Ashby, Greenhouse, Lever, Wellfound |
 | **Funded Company Discovery** | Review-first `npm run company:funded` script surfaces recently funded companies and source diagnostics from structured public feeds without editing your data |
 | **Batch Processing**     | Parallel evaluation with headless CLI workers (`claude -p` / `opencode run`)                                                             |
-| **Dashboard TUI**        | Terminal UI to browse, filter, and sort your pipeline                                                                                    |
+| **Application dashboard** | Standalone HTML with application status, employer filters, candidate portal shortcuts, and printing |
 | **Pipeline Integrity**   | Automated merge, dedup, status normalization, health checks                                                                              |
 | **Interview Suite**      | Time-blocked prep plans, practice sessions with feedback, post-interview debriefs ([`interview/`](modes/interview/README.md)), and a company red-flag detector ([`interview-redflag`](modes/interview-redflag.md)) |
 | **Offer Stage**          | Contract reading companion -- clause walk plus a lawyer question list ([`offer-prep`](modes/offer-prep.md)) -- and a desired/advertised/actual salary-gap analyzer (`salary-gap.mjs`) |
 | **Follow-ups & Replies** | Follow-up cadence calculator and seeded reminders (`followup-cadence.mjs`, `followup-seed.mjs`); turn them off with `follow_ups.enabled: false` in `config/profile.yml`; employer reply classification into tracker updates ([`reply-watch`](modes/reply-watch.md)) |
 | **Plugin System**        | Opt-in integrations (Gmail, Notion, Apify + a community registry), disabled by default -- see [docs/PLUGINS.md](docs/PLUGINS.md)        |
-| **LinkedIn job alerts**  | Paste a LinkedIn alert email on the dashboard or with `node linkedin-import.mjs`. No Google account. See [docs/LINKEDIN_JOBS.md](docs/LINKEDIN_JOBS.md) |
+| **LinkedIn job alerts**  | Paste a LinkedIn alert email in the web app or with `node linkedin-import.mjs`. No Google account. See [docs/LINKEDIN_JOBS.md](docs/LINKEDIN_JOBS.md) |
 
 </details>
 
@@ -426,18 +426,20 @@ node scan.mjs --verify          # zero-token discovery + Playwright liveness che
 
 The verification is sequential and only runs against new offers (after dedup), so the cost stays bounded.
 
-## Dashboard TUI
+## Application dashboard
 
-The built-in terminal dashboard lets you browse your pipeline visually:
+Run `/career-ops dashboard` or ask Codex to “Rebuild my Career Ops dashboard.” The dashboard reads saved tracker and pipeline data and generates an offline HTML file.
 
 ```bash
-npm run serve:dashboard   # launch the TUI
-npm run build:dashboard   # optional: build the standalone binary
+npm run build:dashboard    # generate output/Application_Dashboard.html
+npm run serve:dashboard    # generate the file and open it in your browser
 ```
 
-Features: 10 filter tabs, 8 sort modes, grouped/flat view, lazy-loaded previews, inline status changes.
+The HTML includes evidence dates and sources, employer-grouped sections, search, filters, shortcuts to configured candidate portals, and Print / Save PDF. Configure offline logos, portal links, and the filename in your [local dashboard settings](docs/SCRIPTS.md#builddashboard).
 
-There is also an **experimental web UI** (alpha and opt-in: nothing runs unless you start it): see [`web/README.md`](web/README.md).
+The legacy terminal dashboard is available through `npm run serve:dashboard:tui`. The experimental web app has [its own setup](web/README.md).
+
+To update this fork checkout, use `git pull --ff-only origin main` when `origin` points to `kulkarnitech/career-ops`. The bundled Career Ops system updater fetches releases from the upstream project.
 
 ## Project Structure
 
@@ -469,7 +471,7 @@ career-ops/
 ├── batch/
 │   ├── batch-prompt.md          # Self-contained worker prompt
 │   └── batch-runner.sh          # Orchestrator script
-├── dashboard/                   # Go TUI pipeline viewer
+├── dashboard/                   # HTML template and legacy Go terminal viewer
 ├── data/                        # Your tracking data (gitignored)
 ├── reports/                     # Evaluation reports (gitignored)
 ├── output/                      # Generated PDFs (gitignored)
@@ -500,7 +502,7 @@ Once resolved, all user files are resolved and written relative to that folder, 
 - **PDFs under a tracker override:** `generate-pdf.mjs` resolves `CAREER_OPS_TRACKER` before it derives the workspace, so with the override set the workspace is the folder that holds that tracker (or the folder above it, when the tracker sits in a `data/` folder). The CV's HTML and every PDF must then sit inside that workspace, and the manifest moves to its `data/pdf-index.tsv`. Cover letters still target `{DATA_ROOT}/output/`, so they are refused when that folder falls outside the tracker's workspace.
 - **Code layer stays put:** `node_modules/`, `providers/`, `modes/` and the scripts themselves always resolve against the repository, never the data root.
 
-The Go dashboard TUI, Node.js scripts, and AI agent modes all automatically respect this resolution hierarchy.
+The HTML dashboard, Node.js scripts, and AI agent modes all automatically respect this resolution hierarchy.
 
 
 ## Tech Stack
@@ -633,76 +635,6 @@ Code is MIT; data in [`employers/`](employers/) is [CC BY 4.0](employers/LICENSE
 <p align="center"><sub>Created and maintained by <a href="https://santifer.io">Santiago Fernández de Valderrama Aparicio</a> (<a href="https://github.com/santifer">@santifer</a>)</sub></p>
 
 ## Let's Connect
-
-## Added a dashboard feature
-Prompt will be this.
-```
-Use the Career Ops skill to create and maintain a local HTML job-application dashboard.
-
-Work in C:\ChatGPT\Resume Project, outside OneDrive. First inspect the existing Career Ops files and dashboard. Reuse existing records and implementation where available; preserve application history and avoid duplicates.
-
-Data sources:
-- career-ops/data/applications.md — canonical application tracker
-- career-ops/data/pipeline.md — pending, potential, optional and ignored roles
-- career-ops/data/application-details.json — saved details and evidence
-- Existing dashboard files under output/
-
-Save the dashboard as:
-C:\ChatGPT\Resume Project\output\Application_Dashboard.html
-
-Dashboard requirements:
-1. Create a polished, responsive, standalone HTML dashboard for Mrudula Aiya. Embed bank/company logos so they work offline.
-2. Show summary counts at the top:
-   - Applications submitted
-   - Under review
-   - Other active
-   - Not selected / closed
-   - Ignored
-3. Use these colors:
-   - Submitted: black
-   - Under review: pale green
-   - Active / In Progress: dark blue
-   - Not selected: red
-   - Ignored: grey
-4. Arrange collapsible sections in this order:
-   - Under review
-   - Other active applications
-   - Saved applications — not submitted
-   - Optional / Potential — review before applying
-   - Ignored
-   - Not selected / closed / inactive
-5. Group rows by employer within each section. Under review comes first, ordinary active applications next, unsuccessful or closed applications last.
-6. Include these columns:
-   Employer logo, Job title and requisition ID, Location, Applied on, Exact portal status, Last checked.
-7. Clicking a job title must open that employer’s candidate login/application-status portal. Also provide employer portal shortcuts.
-8. Include text search, employer filtering, clear filters, and Print / Save PDF.
-9. Expand review, saved and optional sections by default; collapse other active, ignored and closed sections. Preserve expansion choices while filtering. Printing must include all sections.
-10. Display the latest status-record date.
-
-Tracking rules:
-- Distinguish submitted applications from saved drafts and unsubmitted opportunities.
-- Preserve exact portal wording. “In Progress” does not establish recruiter review or shortlisting.
-- Distinguish “Requisition Closed” or “Closed or Filled” from an individual “Not Selected” decision.
-- Record each update’s date and evidence source: live portal, user screenshot, email reported by the user, or user confirmation.
-- Never describe a screenshot or user report as a live portal check.
-- Refresh “last checked” only for applications actually verified or explicitly confirmed by the user.
-- Keep ignored and unsubmitted jobs out of the submitted-application total.
-- Preserve original application dates and historical notes.
-- Never invent match scores, locations, dates or statuses. If match scores exist, label them as estimates of fit, not hiring probabilities.
-- Respect employer-specific holds and referral/internal-application preferences already recorded.
-
-Provide a repeatable rebuild process from the canonical tracker, rather than manually maintaining separate HTML records. Use the existing import/status/sync tools where available.
-
-Validate that:
-- Every submitted application appears exactly once.
-- Counts agree with the canonical tracker.
-- Applied roles are removed from pending lists.
-- Status grouping, filters, collapsible sections, logos, portal links and printing work.
-
-Finish by giving me a clickable link to the dashboard and explaining how to update it next time. Open it in a browser tab if supported. Report any verification or browser-access limitations honestly.
-
-Do not submit applications or publish the dashboard online as part of this task.
-```
 
 [![Website](https://img.shields.io/badge/santifer.io-000?style=for-the-badge&logo=safari&logoColor=white)](https://santifer.io)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/santifer)

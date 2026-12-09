@@ -8,7 +8,7 @@
  *     The rebuild trigger looked for `.go` files, so an install with a built
  *     binary kept the old dependency code through every such update.
  *   - `go build -o career-dashboard .` writes exactly that filename. On Windows
- *     the binary is career-dashboard.exe (build-dashboard.mjs), so the rebuild
+ *     the binary is career-dashboard.exe (build-dashboard-tui.mjs), so the rebuild
  *     wrote a second, extension-less file and left the .exe stale, while the
  *     updater printed "dashboard binary rebuilt".
  */
@@ -41,6 +41,7 @@ for (const changed of [
   [],
   [''],
   ['dashboard/README.md'],
+  ['dashboard/application-dashboard.html'],
   ['go.sum', 'internal/go.mod'],
   ['dashboard/internal/testdata/go.sum.txt'],
   ['web/go.mod'],

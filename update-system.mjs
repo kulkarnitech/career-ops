@@ -5150,7 +5150,7 @@ export function dashboardBuildInputsChanged(paths) {
 }
 
 /**
- * The dashboard binary's filename, as build-dashboard.mjs names it. `go build
+ * The dashboard binary's filename, as build-dashboard-tui.mjs names it. `go build
  * -o` uses the name exactly as given, so on Windows it must carry the `.exe`:
  * without it Go writes an extension-less file beside the career-dashboard.exe
  * the user runs, and that one stays stale.
@@ -5175,6 +5175,8 @@ function rebuildDashboardBinaryIfNeeded() {
   if (!dashboardInputsChangedSinceHead()) return;
 
   const binary = dashboardBinaryName();
+  // Only refresh the legacy binary for installations that already built it.
+  if (!existsSync(join(ROOT, 'dashboard', binary))) return;
   try {
     execFileSync('go', ['build', '-o', binary, '.'], {
       cwd: join(ROOT, 'dashboard'),
@@ -5183,7 +5185,7 @@ function rebuildDashboardBinaryIfNeeded() {
     });
     console.log(`dashboard binary rebuilt (dashboard/${binary})`);
   } catch {
-    console.log('dashboard binary rebuild skipped -- run `npm run build:dashboard` manually');
+    console.log('dashboard binary rebuild skipped -- run `npm run build:dashboard:tui` manually');
   }
 }
 

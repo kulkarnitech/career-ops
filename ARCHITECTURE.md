@@ -63,7 +63,7 @@ Safely pulls new system files from upstream without touching user data. It backs
 `CLAUDE.md`, `OPENCODE.md` and `CODEX.md` are thin `@AGENTS.md` wrappers around the canonical `AGENTS.md`. `GEMINI.md` is a legacy no-op guard, so Antigravity does not load the project instructions twice. The `.agents/skills/` entrypoints follow the [open agent skill standard](https://agentskills.io) and route into the same modes.
 
 ### Dashboard (optional)
-A standalone Go TUI under `dashboard/` for browsing the pipeline. Isolated from the core — never required.
+The HTML application dashboard reads the tracker, pipeline, and saved evidence to generate an offline file. `dashboard/` also contains the legacy terminal viewer.
 
 ## Data flow (a typical run)
 
