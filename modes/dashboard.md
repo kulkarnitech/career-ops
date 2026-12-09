@@ -22,3 +22,20 @@ For precise application-level evidence, `{DATA_ROOT}/data/application-details.js
 ```
 
 Use `jobId` or `location` only if they were recorded. Use `submitted: true` only for a confirmed historical submission the current tracker stage and ledger do not establish. Put the display name, employer candidate login URLs, optional offline logo asset paths and optional output override in private `data/dashboard.json`. See [dashboard configuration](../docs/SCRIPTS.md#builddashboard).
+
+## Opening documents
+
+Show the exact prepared CV and cover letter beneath the opening. PDFs generated with a report number or registered with `attach-pdf.mjs` are picked up from `data/pdf-index.tsv`.
+
+When a document is prepared outside that PDF workflow or before the role has a tracker row, merge its file path into the `documents` object in the private `data/application-details.json`. Use `tracker:<row ID>` for a tracker row or the posting URL for a queued opening. Use the same posting URL when adding the role to the tracker so its files follow it. Record only the confirmed file for that opening, independent of whether the application has been submitted. Keep CV and cover letter fields independent and preserve any previously recorded association.
+
+```json
+{
+  "documents": {
+    "tracker:42": { "cv": "output/analyst-cv.docx" },
+    "https://example.com/jobs/123": { "cover": "output/analyst-cover.pdf" }
+  }
+}
+```
+
+Paths can be absolute local paths or relative to the data root. The dashboard links existing PDF, Word, and OpenDocument files. A valid private entry takes precedence over the indexed PDF of the same kind. The dashboard contains links only and stays in the private data root or its configured local destination.

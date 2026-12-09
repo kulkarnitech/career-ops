@@ -368,7 +368,7 @@ Run, passing the report number when an evaluation report exists for this role (s
 node generate-cover-letter.mjs --payload /tmp/cover-payload-{company-slug}.json --report {NNN}
 ```
 
-With no report, omit `--report`; the file falls back to `output/{company}-{role}-cover.pdf`.
+With no report, omit `--report`; the file falls back to `output/{company}-{role}-cover.pdf`. When the file belongs to a known opening, record its exact local path using [the dashboard document instructions](dashboard.md#opening-documents).
 
 Report the output path and file size. If the script reports the cover letter over its page budget, nothing was written: there is no path to report and no `PDF generated` note to add; trim and rerun first.
 

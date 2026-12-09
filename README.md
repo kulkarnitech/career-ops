@@ -437,7 +437,7 @@ npm run serve:dashboard    # generate the file and open it in your browser
 
 The HTML includes evidence dates and sources, employer-grouped sections, search, filters, shortcuts to configured candidate portals, and Print / Save PDF. Configure offline logos, portal links, and the filename in your [local dashboard settings](docs/SCRIPTS.md#builddashboard).
 
-Keep the configured candidate name, application records, evidence, and generated HTML in your private data root. Use fictional data in repository examples and screenshots.
+Prepared CV and cover letter links appear beneath each opening when tracked by the PDF index or recorded as [private opening documents](modes/dashboard.md#opening-documents). Keep the configured candidate name, application records, evidence, and generated HTML in your private data root. Use fictional data in repository examples and screenshots.
 
 The legacy terminal dashboard is available through `npm run serve:dashboard:tui`. The experimental web app has [its own setup](web/README.md).
 

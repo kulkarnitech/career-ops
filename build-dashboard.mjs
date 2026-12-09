@@ -1,13 +1,14 @@
 #!/usr/bin/env node
 
 import { spawnSync } from 'node:child_process';
-import { mkdirSync, readFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, statSync } from 'node:fs';
 import { dirname, isAbsolute, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { getCodeRoot, getDataRoot, resolvePipelinePath, resolveTrackerPath } from './path-resolver.mjs';
-import { resolveColumns, parseTrackerRow, extractReqNumber, normalizeTextKey } from './tracker-parse.mjs';
+import { resolveColumns, parseTrackerRow, extractReqNumber, normalizeTextKey, parseMarkdownLinks } from './tracker-parse.mjs';
 import { pipelineEntries, entryPosting } from './lib/pipeline-md.mjs';
-import { loadCanonicalStates, resolveCanonicalStateId, writeFileAtomic } from './tracker-utils.mjs';
+import { loadCanonicalStates, resolveCanonicalStateId, writeFileAtomic, resolvePdfIndexPath, resolveWorkspaceRootFor } from './tracker-utils.mjs';
+import { parsePdfIndex, livePdfIndex, normNum } from './find.mjs';
 import { recoverFunnelStages, parseStatusLogStages } from './funnel-stages.mjs';
 import { postingKey } from './url-key.mjs';
 import { validateFlags } from './lib/cli-flags.mjs';
@@ -96,6 +97,44 @@ function postingKeys(company, jobId, url) {
     'req:' + normalizeTextKey(company) + ':' + jobId.toLowerCase()].filter(Boolean);
 }
 
+function documentUrl(root, file) {
+  if (typeof file !== 'string' || !/\.(?:pdf|docx?|odt)$/i.test(file) || /^[/\\]{2}/.test(file)) return '';
+  if (/^[a-z][a-z\d+.-]*:/i.test(file) && !isAbsolute(file)) return '';
+  const path = resolve(root, file);
+  try {
+    return statSync(path, { throwIfNoEntry: false })?.isFile() ? pathToFileURL(path).href : '';
+  } catch (error) {
+    if (['ENOENT', 'ENOTDIR', 'EACCES', 'EPERM', 'ELOOP'].includes(error.code)) return '';
+    throw error;
+  }
+}
+
+function documentLinks(root, tracker, details) {
+  const workspace = resolveWorkspaceRootFor(root);
+  const index = readOptional(resolvePdfIndexPath(tracker));
+  const kinds = ['cv', 'cover'];
+  const indexed = new Map(kinds.map(kind => [kind, livePdfIndex(parsePdfIndex(index, kind), root)]));
+  const configured = new Map();
+  for (const [key, documents] of Object.entries(details.documents ?? {})) {
+    const identity = /^tracker:\d+$/.test(key) ? key : postingKeys('', '', key)[0];
+    if (identity) configured.set(identity, documents);
+  }
+  return (keys, row) => {
+    const report = row && parseMarkdownLinks(row.report).find(link => /^\d+$/.test(link.label));
+    const reportKey = report && normNum(report.label);
+    const trackerKey = row && 'tracker:' + row.num;
+    const result = {};
+    for (const kind of kinds) {
+      const candidates = [trackerKey, ...keys].filter(Boolean);
+      const explicit = candidates.map(key => documentUrl(root, configured.get(key)?.[kind])).find(Boolean);
+      const files = indexed.get(kind);
+      const url = explicit || documentUrl(workspace, files.get(reportKey) || files.get(trackerKey));
+      if (url) result[kind] = url;
+    }
+    return Object.keys(result).length ? result : undefined;
+  };
+}
+
 function employerLogo(root, filename) {
   if (typeof filename !== 'string' || !filename) return '';
   if (isAbsolute(filename) || filename.split(/[\\/]/).includes('..')) throw new Error('Dashboard logo paths must be relative to the data directory');
@@ -128,6 +167,7 @@ function build() {
   const tracker = resolveTrackerPath(root);
   const details = readJson(join(root, 'data', 'application-details.json'));
   const settings = readJson(join(root, 'data', 'dashboard.json'));
+  const linksFor = documentLinks(root, tracker, details);
   const employers = Object.entries(settings.employers ?? {});
   const employerSettings = new Map(employers.map(([name, config]) => [normalizeTextKey(name), config]));
   const portalFor = (company) => httpUrl(employerSettings.get(normalizeTextKey(company))?.portal);
@@ -151,11 +191,13 @@ function build() {
     const group = state === 'skip' ? 'ignored'
       : ['rejected', 'discarded', 'hired'].includes(state) || closed.test(status) ? 'closed'
       : review.test(status) ? 'review' : submitted ? 'active' : 'pending';
+    const keys = postingKeys(row.company, jobId, row.url);
     const record = { id: row.num, employer: row.company, role: row.role, jobId,
       location: evidence.location || row.location || row.notes.match(/\b(?:Pune|Mumbai|Navi Mumbai|Bengaluru|Bangalore|Gurugram|Hyderabad|Chennai|Noida|GIFT City)(?:\s*\/\s*[A-Za-z ]+)?(?=,\s*India\b)/i)?.[0] || '',
       date: submitted ? recordedDate(row.date) : '', submitted, group, state: row.status, status,
-      checked: evidence.checked ?? '', source: evidence.source ?? '', portal: portalFor(row.company) };
-    for (const key of postingKeys(row.company, jobId, row.url)) seen.set(key, record);
+      checked: evidence.checked ?? '', source: evidence.source ?? '', portal: portalFor(row.company),
+      documents: linksFor(keys, row) };
+    for (const key of keys) seen.set(key, record);
     return record;
   });
   for (const entry of pipelineEntries(readOptional(resolvePipelinePath(root)))) {
@@ -173,11 +215,12 @@ function build() {
     const queueRecord = { employer: company, role: role || url, location, jobId,
       status: '', state: ignored ? 'Ignored' : hold || (optional ? 'Optional' : 'Saved'),
       group: ignored ? 'ignored' : optional ? 'optional' : 'pending', portal: portalFor(company),
-      preference: internal };
+      preference: internal, documents: linksFor(keys) };
     const existing = keys.map(key => seen.get(key)).find(Boolean);
     if (existing) {
       existing.location ||= location;
       existing.jobId ||= jobId;
+      if (queueRecord.documents) existing.documents = { ...queueRecord.documents, ...existing.documents };
       if (existing.group === 'pending') {
         existing.group = queueRecord.group;
         existing.state = queueRecord.state;

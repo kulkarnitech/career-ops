@@ -14,6 +14,8 @@
 .ignored .badge { background: #e5e7eb; color: #4b5563 }
 .active .submitted { background: #111; color: white }
 .checked small { display: block; white-space: normal; margin-top: 4px }
+.documents { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 6px }
+td.role .documents a { font-size: 12px; text-decoration: underline }
 .role > span:first-child { font-size: 14px; font-weight: 600 }
 @media print {
   table { width: 100%; table-layout: fixed }
@@ -154,6 +156,16 @@ function render(printing = false) {
       const role = el('td', undefined, 'role');
       role.append(row.portal ? link(row.role, row.portal) : el('span', row.role));
       if (row.jobId) role.append(el('span', row.jobId, 'jobid'));
+      if (row.documents) {
+        const documents = el('div', undefined, 'documents');
+        for (const [kind, label] of [['cv', 'CV'], ['cover', 'Cover letter']]) {
+          if (!row.documents[kind]) continue;
+          const file = link(label, row.documents[kind]);
+          file.setAttribute('aria-label', label + ' for ' + row.role + ' (local file)');
+          documents.append(file);
+        }
+        role.append(documents);
+      }
       const status = el('td');
       const submitted = /^(?:Application Received|Application Submitted)$/i.test(row.status)
         || (!row.status && /^Applied$/i.test(row.state));

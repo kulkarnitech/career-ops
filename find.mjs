@@ -80,24 +80,23 @@ export function parseTrackerRows(text) {
 
 /**
  * Parse data/pdf-index.tsv (report \t pdf \t html \t format \t date \t kind)
- * into a normalized-report# → CV-path map. Comment lines and rows generated
+ * into a normalized-report# → path map for one document kind. Comment lines and rows generated
  * without a report number are skipped.
  *
- * Cover-letter rows are skipped too: a report carries one row per artifact
- * kind, and this map holds one path per report, so a cover written after its
- * CV would otherwise win and be handed back as the report's CV. A row with no
- * kind column predates --kind and is a CV.
+ * A report can carry a CV and a cover letter, so build a separate map for
+ * each kind. A row with no kind column predates --kind and is a CV.
  *
  * @param {string} text - Full contents of pdf-index.tsv.
+ * @param {'cv'|'cover'} [kind='cv'] - Requested document kind.
  * @returns {Map<string,string>}
  */
-export function parsePdfIndex(text) {
+export function parsePdfIndex(text, kind = 'cv') {
   const map = new Map();
   for (const line of String(text ?? '').split('\n')) {
     if (!line.trim() || line.startsWith('#')) continue;
     const fields = line.split('\t');
     if (!fields[0]?.trim() || !fields[1]) continue;
-    if ((fields[5] ?? '').trim() === 'cover') continue;
+    if (((fields[5] ?? '').trim() === 'cover' ? 'cover' : 'cv') !== kind) continue;
     map.set(normNum(fields[0]), fields[1]);
   }
   return map;
