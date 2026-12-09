@@ -25,9 +25,9 @@ Use `jobId` or `location` only if they were recorded. Use `submitted: true` only
 
 ## Opening documents
 
-Show the exact prepared CV and cover letter beneath the opening. PDFs generated with a report number or registered with `attach-pdf.mjs` are picked up from `data/pdf-index.tsv`.
+Show both document slots beneath every opening. Link the exact prepared CV and cover letter when each is available, and display **Not linked** for a missing file. PDFs generated with a report number or registered with `attach-pdf.mjs` are picked up from `data/pdf-index.tsv`.
 
-When a document is prepared outside that PDF workflow or before the role has a tracker row, merge its file path into the `documents` object in the private `data/application-details.json`. Use `tracker:<row ID>` for a tracker row or the posting URL for a queued opening. Use the same posting URL when adding the role to the tracker so its files follow it. Record only the confirmed file for that opening, independent of whether the application has been submitted. Keep CV and cover letter fields independent and preserve any previously recorded association.
+When a document is prepared outside that PDF workflow or before the role has a tracker row, merge its file path into the `documents` object in the private `data/application-details.json`. Use `tracker:<row ID>` for a tracker row or the posting URL for a queued opening. Use the same posting URL when adding the role to the tracker so its files follow it. Record only the confirmed file for that opening, independent of whether the application has been submitted. When both files are prepared, record both paths for that opening. When replacing one file, preserve the link to the other.
 
 ```json
 {
