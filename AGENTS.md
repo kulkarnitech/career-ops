@@ -13,6 +13,8 @@ Two layers (full list in `DATA_CONTRACT.md`):
 
 **Data root:** the User Layer lives under the data root, which `node doctor.mjs --json` reports as `data_root`. `DATA_CONTRACT.md` → "Custom Data Directory" has how it resolves (`CAREER_OPS_ROOT` or `CAREER_OPS_DATA_DIR`, the `.career-ops-data` marker, the plugin-install default) and where the tracker is read and written (`{DATA_ROOT}/data/applications.md`, or `CAREER_OPS_TRACKER`). A new script resolves both through `path-resolver.mjs`, never `__dirname`: see `modes/_files.md` → "Data root in scripts".
 
+**Candidate privacy:** Keep real candidate names, contact details, CVs, job-search records, employer and requisition details tied to a candidate, portal screenshots, status evidence, generated dashboards, and personal workspace paths in the private data root. Use fictional data in tracked source, documentation, tests, screenshots, and examples. Review staged changes for candidate details before committing or pushing.
+
 ## Source-of-Truth Boundary (CRITICAL)
 
 Generate user-facing content (CV, cover letters, application emails, form answers, recruiter outreach) **exclusively** from these files and from what the user says in the current conversation. Read both tiers (#2947); they differ in how far to trust a number:

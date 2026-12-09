@@ -437,6 +437,8 @@ npm run serve:dashboard    # generate the file and open it in your browser
 
 The HTML includes evidence dates and sources, employer-grouped sections, search, filters, shortcuts to configured candidate portals, and Print / Save PDF. Configure offline logos, portal links, and the filename in your [local dashboard settings](docs/SCRIPTS.md#builddashboard).
 
+Keep the configured candidate name, application records, evidence, and generated HTML in your private data root. Use fictional data in repository examples and screenshots.
+
 The legacy terminal dashboard is available through `npm run serve:dashboard:tui`. The experimental web app has [its own setup](web/README.md).
 
 To update this fork checkout, use `git pull --ff-only origin main` when `origin` points to `kulkarnitech/career-ops`. The bundled Career Ops system updater fetches releases from the upstream project.
