@@ -634,6 +634,76 @@ Code is MIT; data in [`employers/`](employers/) is [CC BY 4.0](employers/LICENSE
 
 ## Let's Connect
 
+## Added a dashboard feature
+Prompt will be this.
+```
+Use the Career Ops skill to create and maintain a local HTML job-application dashboard.
+
+Work in C:\ChatGPT\Resume Project, outside OneDrive. First inspect the existing Career Ops files and dashboard. Reuse existing records and implementation where available; preserve application history and avoid duplicates.
+
+Data sources:
+- career-ops/data/applications.md — canonical application tracker
+- career-ops/data/pipeline.md — pending, potential, optional and ignored roles
+- career-ops/data/application-details.json — saved details and evidence
+- Existing dashboard files under output/
+
+Save the dashboard as:
+C:\ChatGPT\Resume Project\output\Application_Dashboard.html
+
+Dashboard requirements:
+1. Create a polished, responsive, standalone HTML dashboard for Mrudula Aiya. Embed bank/company logos so they work offline.
+2. Show summary counts at the top:
+   - Applications submitted
+   - Under review
+   - Other active
+   - Not selected / closed
+   - Ignored
+3. Use these colors:
+   - Submitted: black
+   - Under review: pale green
+   - Active / In Progress: dark blue
+   - Not selected: red
+   - Ignored: grey
+4. Arrange collapsible sections in this order:
+   - Under review
+   - Other active applications
+   - Saved applications — not submitted
+   - Optional / Potential — review before applying
+   - Ignored
+   - Not selected / closed / inactive
+5. Group rows by employer within each section. Under review comes first, ordinary active applications next, unsuccessful or closed applications last.
+6. Include these columns:
+   Employer logo, Job title and requisition ID, Location, Applied on, Exact portal status, Last checked.
+7. Clicking a job title must open that employer’s candidate login/application-status portal. Also provide employer portal shortcuts.
+8. Include text search, employer filtering, clear filters, and Print / Save PDF.
+9. Expand review, saved and optional sections by default; collapse other active, ignored and closed sections. Preserve expansion choices while filtering. Printing must include all sections.
+10. Display the latest status-record date.
+
+Tracking rules:
+- Distinguish submitted applications from saved drafts and unsubmitted opportunities.
+- Preserve exact portal wording. “In Progress” does not establish recruiter review or shortlisting.
+- Distinguish “Requisition Closed” or “Closed or Filled” from an individual “Not Selected” decision.
+- Record each update’s date and evidence source: live portal, user screenshot, email reported by the user, or user confirmation.
+- Never describe a screenshot or user report as a live portal check.
+- Refresh “last checked” only for applications actually verified or explicitly confirmed by the user.
+- Keep ignored and unsubmitted jobs out of the submitted-application total.
+- Preserve original application dates and historical notes.
+- Never invent match scores, locations, dates or statuses. If match scores exist, label them as estimates of fit, not hiring probabilities.
+- Respect employer-specific holds and referral/internal-application preferences already recorded.
+
+Provide a repeatable rebuild process from the canonical tracker, rather than manually maintaining separate HTML records. Use the existing import/status/sync tools where available.
+
+Validate that:
+- Every submitted application appears exactly once.
+- Counts agree with the canonical tracker.
+- Applied roles are removed from pending lists.
+- Status grouping, filters, collapsible sections, logos, portal links and printing work.
+
+Finish by giving me a clickable link to the dashboard and explaining how to update it next time. Open it in a browser tab if supported. Report any verification or browser-access limitations honestly.
+
+Do not submit applications or publish the dashboard online as part of this task.
+```
+
 [![Website](https://img.shields.io/badge/santifer.io-000?style=for-the-badge&logo=safari&logoColor=white)](https://santifer.io)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/santifer)
 [![X](https://img.shields.io/badge/X-000?style=for-the-badge&logo=x&logoColor=white)](https://x.com/santifer)
